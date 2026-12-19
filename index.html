@@ -140,7 +140,7 @@ section[style*="padding-top:0"]::before{display:none}
 .top a{font-size:14.5px;font-weight:700;color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--glass)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:64vw 0 52px;background-color:#05081a;background-image:linear-gradient(180deg,#05081a 0,#05081a 9vw,rgba(5,8,26,.08) 17vw,rgba(5,8,26,.08) 62vw,rgba(5,8,26,.55) 76vw,rgba(5,8,26,.88) 92vw,#05081a 111vw),url(img/hero-banner.jpg);background-repeat:no-repeat;background-position:center top,center 10vw;background-size:100% 112vw,180% auto}
+.hero{position:relative;overflow:hidden;padding:78vw 0 52px;background-color:#05081a;background-image:linear-gradient(180deg,#05081a 0,#05081a 9vw,rgba(5,8,26,0) 10vw,rgba(5,8,26,0) 77vw,rgba(5,8,26,.7) 79.5vw,#05081a 80.5vw),url(img/hero-falls.jpg);background-repeat:no-repeat;background-position:center top,-9.74vw 10vw;background-size:100% 80.5vw,124.7% auto}
 #fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:.9}
 @keyframes drift{0%,100%{transform:translate(0,0) rotate(-4deg) scale(1)}33%{transform:translate(-18px,14px) rotate(2deg) scale(1.04)}66%{transform:translate(10px,-12px) rotate(-1deg) scale(.98)}}
 .hero .w{display:grid;gap:14px;z-index:1}
@@ -295,7 +295,7 @@ details[open] summary::after{transform:rotate(45deg)}
 /* wider screens */
 @media(min-width:760px){
   section{padding:96px 0}
-  .hero{padding:34vw 0 84px;background-image:linear-gradient(180deg,rgba(5,8,26,.06) 0,rgba(5,8,26,.06) 29vw,rgba(5,8,26,.55) 36vw,rgba(5,8,26,.88) 46vw,#05081a 56.5vw),url(img/hero-banner.jpg);background-size:100% 57vw,100% auto;background-position:center top,center top}
+  .hero{padding:54vw 0 84px;background-image:linear-gradient(180deg,rgba(5,8,26,0) 0,rgba(5,8,26,0) 53.5vw,rgba(5,8,26,.7) 55.5vw,#05081a 56.3vw),url(img/hero-falls.jpg);background-size:100% 56.3vw,100% auto;background-position:center top,center top}
   .hero .w{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:52px}
   .hero .wa{display:inline-flex}
   .stage{height:340px;margin:4px 0 -6px}
@@ -329,7 +329,7 @@ details[open] summary::after{transform:rotate(45deg)}
 .wa.line{background:#fff;color:var(--ink);border:1px solid var(--line2)}
 .top{background:rgba(255,255,255,.92)}
 .top a{color:var(--ink);background:#fff}
-.hero{background-color:#fff;background-image:linear-gradient(180deg,#eaf2fc 0,#eaf2fc 9vw,rgba(255,255,255,0) 17vw,rgba(255,255,255,0) 62vw,rgba(255,255,255,.62) 76vw,rgba(255,255,255,.92) 92vw,#fff 111vw),url(img/hero-banner.jpg)}
+.hero{background-color:#fff;background-image:linear-gradient(180deg,#eaf2fc 0,#eaf2fc 9vw,rgba(255,255,255,0) 10vw,rgba(255,255,255,0) 77vw,rgba(255,255,255,.7) 79.5vw,#fff 80.5vw),url(img/hero-falls.jpg)}
 .hero .kick,.hero p{text-shadow:none}
 .hero h1{filter:none;text-shadow:0 1px 10px rgba(255,255,255,.9)}
 .hero p{color:#2c3c5a}
@@ -367,7 +367,7 @@ img.img,.shot,.uk img{background:#f5f8fd;box-shadow:none;border:1px solid var(--
 .idb img{box-shadow:0 4px 12px rgba(16,33,63,.12),0 0 0 1px var(--line)}
 .stick{background:rgba(255,255,255,.94)}
 @media(min-width:760px){
-  .hero{background-image:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 29vw,rgba(255,255,255,.62) 36vw,rgba(255,255,255,.92) 46vw,#fff 56.5vw),url(img/hero-banner.jpg)}
+  .hero{background-image:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 53.5vw,rgba(255,255,255,.7) 55.5vw,#fff 56.3vw),url(img/hero-falls.jpg)}
 }
 
 .spec{grid-column:1/-1;border-radius:16px}
@@ -968,12 +968,15 @@ body:has(dialog.sheet[open]){overflow:hidden}
     }, 3200);
   }
 
-  // hero banner: the picture sways slowly like soft sea waves (drawn in thin strips with a gentle sine offset)
+  // hero banner (Hanson, Dec 19): Hanson's own waterfall picture; the falls keeps flowing and the pool ripples, the badge and slogan stay still
   const wv = document.getElementById('wv');
   if (wv && wv.getContext && wv.getContext('2d') && !still) {
     const hero = wv.parentElement, wctx = wv.getContext('2d');
-    const pic = new Image();
-    let W = 0, H = 0, dpr = 1, on = false, tt = 0;
+    // picture pixels (1600x900): falls box, where the water lands, the pool band, slogan box, the part phones show
+    const C = { w: 1600, h: 900, box: [129, 235, 617, 783], base: [383, 754], pool: [763, 860], lb: [308, 742, 1325, 873], mview: [125, 1408] };
+    const bg = new Image(), mk = new Image(), sl = new Image();
+    const fc = document.createElement('canvas'), fctx = fc.getContext('2d');
+    let W = 0, H = 0, dpr = 1, on = false, tt = 0, last = 0, loaded = 0;
     const wide = matchMedia('(min-width:760px)');
     const readBg = () => {
       hero.classList.remove('wave');
@@ -985,39 +988,82 @@ body:has(dialog.sheet[open]){overflow:hidden}
       hero.style.setProperty('--gpos', first(cs.backgroundPosition));
       hero.classList.add('wave');
     };
+    const place = () => {
+      if (wide.matches) return { s: W / C.w, x0: 0, y0: 0 };
+      const s = W / (C.mview[1] - C.mview[0]);
+      return { s, x0: -C.mview[0] * s, y0: innerWidth / 10 };
+    };
     const fit = () => {
       dpr = Math.min(devicePixelRatio || 1, 2);
       W = hero.clientWidth; H = hero.clientHeight;
       wv.width = Math.round(W * dpr); wv.height = Math.round(H * dpr);
       wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const { s } = place();
+      fc.width = Math.max(1, Math.round((C.box[2] - C.box[0]) * s * dpr));
+      fc.height = Math.max(1, Math.round((C.box[3] - C.box[1]) * s * dpr));
       readBg();
     };
     const draw = () => {
-      const vw = innerWidth / 100;
-      const big = wide.matches;
-      const dw = (big ? W : W * 1.8) * 1.04;            // a little wider so the moving edges never show
-      const dh = dw * pic.naturalHeight / pic.naturalWidth;
-      const x0 = (W - dw) / 2, y0 = (big ? 0 : 10 * vw) - dh * 0.02;
-      const sy = pic.naturalHeight / dh;
+      const { s, x0, y0 } = place();
       wctx.clearRect(0, 0, W, H);
-      const step = 3;
-      for (let y = 0; y < dh && y0 + y < H; y += step) {
-        const k = y / dh;                                  // waves grow a little toward the bottom
-        const dx = Math.sin(y / 70 + tt * 1.1) * (2.5 + 4 * k) + Math.sin(y / 23 - tt * 0.7) * (0.8 + 1.2 * k);
-        const dy = Math.sin(tt * 0.6 + y / 160) * 1.5;
-        wctx.drawImage(pic, 0, y * sy, pic.naturalWidth, step * sy + 1, x0 + dx, y0 + y + dy, dw, step + 0.6);
+      wctx.drawImage(bg, x0, y0, C.w * s, C.h * s);
+      // the pool: each thin band of water sways sideways a little, so the surface ripples
+      const [p0, p1] = C.pool, step = 3;
+      for (let y = p0; y < p1; y += step) {
+        const f = Math.min(1, (y - p0) / 30, (p1 - y) / 20);
+        const dx = f * (2.2 + (y - p0) * 0.02) * Math.sin(y * 0.33 - tt * 2.4) + f * 1.2 * Math.sin(y * 0.11 + tt * 1.3);
+        wctx.drawImage(bg, 0, y, C.w, step, x0 + (dx - 6) * s, y0 + y * s, (C.w + 12) * s, step * s + 0.5);
       }
+      // the falls: the picture's own water slides down, two copies fading into each other, kept inside the water
+      const [bx, by, bx2, by2] = C.box, bw = bx2 - bx, bh = by2 - by, u = fc.width / bw;
+      fctx.setTransform(1, 0, 0, 1, 0, 0);
+      fctx.globalCompositeOperation = 'source-over';
+      fctx.clearRect(0, 0, fc.width, fc.height);
+      const drop = 60, per = 0.7;
+      for (let i = 0; i < 2; i++) {
+        const ph = (tt / per + i * 0.5) % 1, d = ph * drop;
+        fctx.globalAlpha = i === 0 ? 1 : 1 - Math.abs(2 * ph - 1);
+        fctx.drawImage(bg, bx, by - d, bw, bh, 0, 0, fc.width, fc.height);
+      }
+      fctx.globalAlpha = 1;
+      fctx.globalCompositeOperation = 'destination-in';
+      fctx.drawImage(mk, -bx * u, -by * u, C.w * u, C.h * u);
+      fctx.globalCompositeOperation = 'source-over';
+      wctx.drawImage(fc, x0 + bx * s, y0 + by * s, bw * s, bh * s);
+      // soft spray and rings where the water lands
+      const P = (x, y) => [x0 + x * s, y0 + y * s];
+      for (let j = 0; j < 6; j++) {
+        const ph = ((tt * 0.18 + j / 6) % 1), r = (45 + 25 * Math.sin(j * 1.7) + ph * 45) * s;
+        const q = P(C.base[0] + Math.sin(j * 2.3 + tt * 0.4) * 90, C.base[1] - ph * 55);
+        const g = wctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r);
+        g.addColorStop(0, `rgba(240,250,252,${0.22 * Math.sin(ph * 3.14)})`); g.addColorStop(1, 'rgba(240,250,252,0)');
+        wctx.fillStyle = g; wctx.beginPath(); wctx.arc(q[0], q[1], r, 0, 6.283); wctx.fill();
+      }
+      for (let j = 0; j < 3; j++) {
+        const ph = ((tt * 0.3 + j / 3) % 1), rx = (70 + ph * 220) * s, q = P(C.base[0], C.base[1] + 12 + ph * 20);
+        wctx.strokeStyle = `rgba(255,255,255,${0.24 * (1 - ph)})`; wctx.lineWidth = Math.max(1, 1.5 * s);
+        wctx.beginPath(); wctx.ellipse(q[0], q[1], rx, rx * 0.07, 0, 0, 6.283); wctx.stroke();
+      }
+      // slogan on top, never moving
+      const l = C.lb, g = wide.matches ? 1 : 1.18, lw = (l[2] - l[0]) * g, lh = (l[3] - l[1]) * g;
+      wctx.drawImage(sl, x0 + ((l[0] + l[2] - lw) / 2) * s, y0 + ((l[1] + l[3] - lh) / 2 - (g - 1) * 40) * s, lw * s, lh * s);
     };
-    const tick = () => { if (!on) return; tt += 0.016; draw(); requestAnimationFrame(tick); };
-    pic.onload = () => {
+    const tick = (now) => {
+      if (!on) return;
+      tt += Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now;
+      draw(); requestAnimationFrame(tick);
+    };
+    const start = () => {
+      if (++loaded < 3) return;
       fit(); draw();
       addEventListener('resize', () => { fit(); draw(); }, { passive: true });
-      const go = () => { if (!on) { on = true; tick(); } };
+      const go = () => { if (!on) { on = true; last = 0; requestAnimationFrame(tick); } };
       new IntersectionObserver((es) => { if (es[0].isIntersecting && !document.hidden) go(); else on = false; }).observe(hero);
       document.addEventListener('visibilitychange', () => { if (document.hidden) on = false; else go(); });
       go();
     };
-    pic.src = 'img/hero-banner.jpg';
+    bg.onload = mk.onload = sl.onload = start;
+    bg.src = 'img/hero-falls-bg.jpg'; mk.src = 'img/hero-falls-mask.png'; sl.src = 'img/hero-slogan.png';
   }
 
   // hero: soft rising light bubbles and a flowing light wave, drawn on one small canvas
