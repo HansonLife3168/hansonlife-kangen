@@ -6,14 +6,13 @@
 <title>Kangen 水机选购指南</title>
 <meta name="claude:search" content="A Simplified Chinese landing page for choosing a Kangen Water machine and other Enagic products in Malaysia. Visitors compare four water machine models and their prices, read questions and answers, and tap WhatsApp buttons to ask about a product. Premium dark navy layout with metallic gold and silver accents, glass cards, a floating 3D product stage with animated light bubbles, price bars and a step list, like a luxury product sales page or advertising landing page.">
 <meta name="description" content="帮家人选对家用水机，先了解清楚再决定。Leveluk K8、SD501 DX、SUPER501、JRIV 四个型号价格一次看清，另有 Ukon、Kangen Beauté、Anespa DX、Kangen Air、emGuarde。Hanson Chew（汶勇）用 WhatsApp 帮你了解清楚再决定，不强迫购买。">
-<!-- 上线后把下面的网址换成 GitHub Pages 的正式网址 -->
-<link rel="canonical" href="https://hansonlife3168.github.io/hansonlife-kangen/">
+<link rel="canonical" href="https://hansonlife.asia/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="家里要买水机？先比较清楚再决定">
 <meta property="og:description" content="Leveluk K8、SD501 DX、SUPER501、JRIV 有什么分别？价格透明，先了解清楚再决定。WhatsApp 问 Hanson Chew（汶勇）。">
-<meta property="og:url" content="https://hansonlife3168.github.io/hansonlife-kangen/">
-<meta property="og:image" content="https://hansonlife3168.github.io/hansonlife-kangen/img/hero-banner.jpg">
+<meta property="og:url" content="https://hansonlife.asia/">
+<meta property="og:image" content="https://hansonlife.asia/img/hero-banner.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
 <meta property="og:site_name" content="HANSON LIFE">
@@ -66,9 +65,9 @@ if (window.PIXEL_ID) {
     {"@type":"ListItem","position":6,"item":{"@type":"Product","name":"emGuarde Portable (EM002-K)，1套2台","brand":{"@type":"Brand","name":"Enagic"},"offers":{"@type":"Offer","price":"10300","priceCurrency":"MYR"}}},
     {"@type":"ListItem","position":7,"item":{"@type":"Product","name":"Anespa DX","brand":{"@type":"Brand","name":"Enagic"},"offers":{"@type":"Offer","price":"10000","priceCurrency":"MYR"}}},
     {"@type":"ListItem","position":8,"item":{"@type":"Product","name":"Kangen Air，1套4台","brand":{"@type":"Brand","name":"Enagic"},"offers":{"@type":"Offer","price":"6200","priceCurrency":"MYR"}}},
-    {"@type":"ListItem","position":9,"item":{"@type":"Product","name":"Kangen Beauté DD，2套","brand":{"@type":"Brand","name":"Enagic"},"category":"化妆品","offers":{"@type":"Offer","price":"3680","priceCurrency":"MYR"}}},
-    {"@type":"ListItem","position":10,"item":{"@type":"Product","name":"Kangen Beauté SIGMA，6套","brand":{"@type":"Brand","name":"Enagic"},"category":"化妆品","offers":{"@type":"Offer","price":"9980","priceCurrency":"MYR"}}},
-    {"@type":"ListItem","position":11,"item":{"@type":"Product","name":"Kangen Ukon Sigma Softgels（Ukon PP，1盒100粒）","brand":{"@type":"Brand","name":"Enagic"},"offers":{"@type":"Offer","price":"368","priceCurrency":"MYR"}}}
+    {"@type":"ListItem","position":9,"item":{"@type":"Product","name":"Kangen Ukon Sigma Softgels（Ukon PP，1盒100粒）","brand":{"@type":"Brand","name":"Enagic"},"offers":{"@type":"Offer","price":"368","priceCurrency":"MYR"}}},
+    {"@type":"ListItem","position":10,"item":{"@type":"Product","name":"Kangen Beauté DD，2套","brand":{"@type":"Brand","name":"Enagic"},"category":"化妆品","description":"马来西亚暂未上市","offers":{"@type":"Offer","price":"3680","priceCurrency":"MYR","availability":"https://schema.org/OutOfStock"}}},
+    {"@type":"ListItem","position":11,"item":{"@type":"Product","name":"Kangen Beauté SIGMA，6套","brand":{"@type":"Brand","name":"Enagic"},"category":"化妆品","description":"马来西亚暂未上市","offers":{"@type":"Offer","price":"9980","priceCurrency":"MYR","availability":"https://schema.org/OutOfStock"}}}
   ]
 }
 </script>
@@ -371,6 +370,60 @@ img.img,.shot,.uk img{background:#f5f8fd;box-shadow:none;border:1px solid var(--
   .hero{background-image:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 29vw,rgba(255,255,255,.62) 36vw,rgba(255,255,255,.92) 46vw,#fff 56.5vw),url(img/hero-banner.jpg)}
 }
 
+.spec{grid-column:1/-1;border-radius:16px}
+.spec summary{min-height:46px;padding:10px 16px;font-size:15px}
+.spec dl{margin:0;padding:0 16px 4px;display:grid;grid-template-columns:minmax(96px,38%) 1fr;font-size:14px;line-height:1.55}
+.spec dt,.spec dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}
+.spec dt{color:var(--mute);padding-right:10px}
+.spec dd{color:var(--ink);font-variant-numeric:tabular-nums}
+.spec .note{padding:6px 16px 14px;margin:0;font-size:12.5px;color:var(--mute)}
+.soon{display:inline-block;margin:0 0 10px;padding:6px 12px;border-radius:999px;background:#fff4e0;color:#8a5a00;font-size:14px;font-weight:600}
+
+/* product gallery: photo + name tiles fly in one by one; tap opens details */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:4px 0 14px}
+@media(min-width:760px){.gal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{appearance:none;font:inherit;text-align:center;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:22px;padding:12px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);box-shadow:0 10px 26px rgba(16,33,63,.08);-webkit-tap-highlight-color:transparent;transition:transform .25s var(--ease),box-shadow .25s}
+.tile:active{transform:scale(.96)}
+.tile:hover{box-shadow:0 16px 34px rgba(16,33,63,.14)}
+.tile .ph{width:100%;aspect-ratio:1;border-radius:16px;background:#f3f7ff;display:grid;place-items:center;overflow:hidden}
+.tile .ph img{width:100%;height:100%;object-fit:contain}
+.tile .nm{font-weight:700;font-size:15.5px;line-height:1.3}
+.tile .go{font-size:13px;color:var(--acc);font-weight:600}
+.tile .soon{margin:0;padding:3px 10px;font-size:12px}
+.gal.fly .tile{opacity:0;transform:translateY(70px) scale(.6) rotate(-6deg)}
+.gal.fly.in .tile{opacity:1;transform:none;transition:opacity .7s var(--ease) var(--d),transform .9s cubic-bezier(.18,1.35,.4,1) var(--d)}
+.folded{display:none!important}
+dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:90vh;max-height:90dvh;border-radius:26px 26px 0 0;background:#f4f7fc;color:var(--ink);box-shadow:0 -20px 60px rgba(16,33,63,.25);overflow:hidden}
+@media(min-width:760px){dialog.sheet{margin:auto;border-radius:26px;max-height:86vh}}
+dialog.sheet[open]{display:flex;flex-direction:column;animation:sheetup .45s var(--ease)}
+dialog.sheet::backdrop{background:rgba(10,20,40,.5)}
+@keyframes sheetup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.sheet .bar2{display:flex;justify-content:flex-end;padding:10px 12px 0}
+.sheet .x{appearance:none;border:0;background:#fff;width:42px;height:42px;border-radius:50%;font-size:24px;line-height:1;color:var(--ink);cursor:pointer;box-shadow:0 4px 12px rgba(16,33,63,.12)}
+.sheet .sc{overflow-y:auto;padding:6px 14px calc(18px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.sheet .sc>article{box-shadow:none}
+.sheet .rv{opacity:1;transform:none}
+body:has(dialog.sheet[open]){overflow:hidden}
+@media(prefers-reduced-motion:reduce){.gal.fly .tile{opacity:1;transform:none}}
+
+/* hero banner sways gently like water (Hanson, Dec 15); JS adds .wave once the picture is ready */
+#wv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.hero.wave{background-image:none!important}
+.hero.wave::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background-image:var(--grad);background-repeat:no-repeat;background-size:var(--gsz);background-position:var(--gpos)}
+.hero.wave #fx{z-index:1}
+.hero.wave .w{z-index:2}
+
+/* hero product spot: all products take turns, one after another (Hanson, Dec 15) */
+.stage .pod.sw{overflow:hidden}
+.stage .pod.sw img{position:absolute;left:12px;top:12px;width:calc(100% - 24px);height:calc(100% - 24px);border-radius:18px;mix-blend-mode:multiply;opacity:0;transform:translateX(125%) scale(.8);transition:transform 1s cubic-bezier(.55,.05,.25,1),opacity .8s ease}
+.stage .pod.sw img.dark{mix-blend-mode:normal}
+.stage .pod.sw img.full{left:0;top:0;width:100%;height:100%;border-radius:0;object-fit:cover;mix-blend-mode:normal}
+.stage .pod.sw img.on{opacity:1;transform:none}
+.stage .pod.sw img.out{opacity:0;transform:translateX(-125%) scale(.8)}
+.stage .pod.sw img.reset{transition:none}
+.shot.scene{height:auto;aspect-ratio:4/5;object-fit:cover;padding:0;background:#111}
+.stage .cap{transition:opacity .5s}
+.stage .cap.fade{opacity:0}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
   .rv{opacity:1;transform:none}
@@ -386,6 +439,7 @@ img.img,.shot,.uk img{background:#f5f8fd;box-shadow:none;border:1px solid var(--
 </div></div>
 
 <header class="hero">
+  <canvas id="wv" aria-hidden="true"></canvas>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="w">
     <div>
@@ -463,12 +517,12 @@ img.img,.shot,.uk img{background:#f5f8fd;box-shadow:none;border:1px solid var(--
     <h2>不只水机，还有这些</h2>
     <p class="sub">每样都可以单独 WhatsApp 问我。功能、成分、规格及使用方式以 Enagic 官方资料为准。</p>
     <nav class="chips" aria-label="产品">
-      <a href="#emguarde">emGuarde</a><a href="#emguarde-portable">emGuarde Portable</a><a href="#anespa">Anespa DX</a><a href="#air">Kangen Air</a><a href="#beaute">Kangen Beauté</a><a href="#ukon">Ukon 姜黄</a>
+      <a href="#emguarde">emGuarde</a><a href="#emguarde-portable">emGuarde Portable</a><a href="#anespa">Anespa DX</a><a href="#air">Kangen Air</a><a href="#ukon">Ukon 姜黄</a><a href="#beaute">Kangen Beauté（暂未上市）</a>
     </nav>
     <div class="prods">
 
       <article class="p" id="emguarde">
-        <img class="shot" src="img/emguarde.jpg" alt="Enagic emGuarde 产品图" width="520" height="520" loading="lazy" decoding="async">
+        <img class="shot scene" src="img/emguarde-scene.png" alt="Enagic emGuarde 产品图" width="1122" height="1402" loading="lazy" decoding="async">
         <div class="hd"><div><span class="tag">电磁波相关防护产品</span><h3>emGuarde</h3></div><div class="pr"><small>RM</small>6,620</div></div>
         <ul>
           <li><span>每套</span><b>1 台</b></li>
@@ -482,15 +536,16 @@ img.img,.shot,.uk img{background:#f5f8fd;box-shadow:none;border:1px solid var(--
       </article>
 
       <article class="p" id="emguarde-portable">
-        <img class="shot" src="img/emguarde-portable.jpg" alt="Enagic emGuarde Portable 便携式产品及包装" width="520" height="520" loading="lazy" decoding="async">
+        <img class="shot scene" src="img/emguarde-portable-1unit.jpg" alt="Enagic emGuarde Portable 便携式产品" width="800" height="1000" loading="lazy" decoding="async">
         <div class="hd"><div><span class="tag">便携式 · EM002-K</span><h3>emGuarde Portable</h3></div><div class="pr"><small>RM</small>10,300</div></div>
         <ul>
           <li><span>每套</span><b>2 台</b></li>
-          <li><span>设计覆盖范围</span><b>直径 6 米（半径 3 米）</b></li>
-          <li><span>电池续航</span><b>72 小时</b></li>
+          <li><span>设计覆盖范围</span><b>每台直径约 3 米</b></li>
+          <li><span>电池续航</span><b>充满电约可用 2 天</b></li>
           <li><span>专利</span><b>US-12539416</b></li>
         </ul>
         <p class="small">专利范围以官方专利文件为准；可分期，最长 2 年，视付款方式及银行而定，以 Enagic 官方及银行当时的条件为准。</p>
+        <details class="spec"><summary>查看 emGuarde Portable 规格</summary><dl><dt>型号</dt><dd>EM002-K</dd><dt>电压</dt><dd>DC 5 V（5,000 mAh 锂电池）</dd><dt>充电输入</dt><dd>2 A（最佳充电）</dd><dt>充电时间（参考）</dt><dd>2 A：约 3.5–4 小时以上；1–1.5 A：约 6–7 小时；500 mA：约 12 小时</dd><dt>功率</dt><dd>0.5 W</dd><dt>工作温度</dt><dd>0–45 °C</dd><dt>净重</dt><dd>175 克（每台）</dd><dt>产品尺寸</dt><dd>宽 73.6 × 长 154.4 × 厚 14.2 mm</dd></dl><p class="note">以上为每台规格，1 套 = 2 台。规格资料取自 Enagic 台湾版说明书，马来西亚型号或有差异，以官方为准。资料来源：emGuarde Go 使用手册（繁体中文版）产品规格页。</p></details>
         <a class="wa sm" href="https://wa.me/60125191988" data-p="emGuarde Portable">问 emGuarde Portable</a>
       </article>
 
@@ -508,28 +563,12 @@ img.img,.shot,.uk img{background:#f5f8fd;box-shadow:none;border:1px solid var(--
         <div class="hd"><div><span class="tag">室内空气</span><h3>Kangen Air</h3></div><div class="pr"><small>RM</small>6,200</div></div>
         <ul>
           <li><span>每套</span><b>4 台</b></li>
-          <li><span>每台适用空间</span><b>约 2 米 × 3 米</b></li>
+          <li><span>每台适用空间</span><b>约 13 平方米</b></li>
         </ul>
         <p>Enagic 的空气相关产品。想了解它的设计及功能，我可以把官方资料发给你。</p>
         <p class="small">可分期，最长 2 年，视付款方式及银行而定，以 Enagic 官方及银行当时的条件为准。</p>
+        <details class="spec"><summary>查看 Kangen Air 规格</summary><dl><dt>产品名称</dt><dd>Kangen Air</dd><dt>电源电压</dt><dd>DC 5 V（使用专用 USB 线）</dd><dt>输出功率</dt><dd>2.4 W（强风）／2.0 W（弱风）</dd><dt>连接移动电源（10,000 mAh）</dt><dd>约 15 小时</dd><dt>工作环境温度</dt><dd>0–40 °C</dd><dt>工作环境湿度</dt><dd>20–85%</dd><dt>运转音量</dt><dd>41 dB（强风）／34 dB（弱风）</dd><dt>风量</dt><dd>0.53 m³/分钟</dd><dt>产品尺寸</dt><dd>长 102 × 宽 102 × 高 62 mm</dd><dt>产品重量</dt><dd>约 230 克</dd><dt>产地</dt><dd>日本</dd><dt>USB 线</dt><dd>DC 5 V / 3 A，长 1.0 米，USB-A 转 USB-C</dd></dl><p class="note">以上为每台规格，1 套 = 4 台。规格资料取自 Enagic 台湾版说明书，马来西亚型号或有差异，以官方为准。规格如有更改，恕不另行通知。资料来源：Kangen Air 使用手册（繁体中文版）产品规格页。</p></details>
         <a class="wa sm" href="https://wa.me/60125191988" data-p="Kangen Air">问 Kangen Air</a>
-      </article>
-
-      <article class="p" id="beaute">
-        <img class="banner" src="img/kangen-beaute.jpg" alt="Kangen Beauté 三步护肤系列：初光精华液、活力滋养霜、水晶安瓶霜" width="720" height="413" loading="lazy" decoding="async">
-        <div class="hd"><div><span class="tag">化妆品 · 护肤系列</span><h3>Kangen Beauté</h3></div><div class="pr"><small>RM</small>3,680 起</div></div>
-        <p>Enagic 的化妆品护肤系列，三步护肤，早晚都可以使用。</p>
-        <ul>
-          <li><span>Step 1</span><b>初光精华液 First Light Essence</b></li>
-          <li><span>Step 2</span><b>活力滋养霜 Vital Rich Cream</b></li>
-          <li><span>Step 3</span><b>水晶安瓶霜 Crystal Ampoule Cream</b></li>
-        </ul>
-        <div class="uk one"><div><h4>配套（1 套 = 以上 3 步）</h4><dl>
-            <dt>DD</dt><dd>2 套</dd><dd class="r">RM3,680</dd>
-            <dt>SIGMA</dt><dd>6 套</dd><dd class="r">RM9,980</dd></dl></div></div>
-        <p class="small">Kangen Beauté 属于化妆品，不是药物，不作任何医疗或治疗宣称。使用方式以官方产品说明为准。</p>
-        <p class="small">DD 配套可分期 1 至 3 年；SIGMA 配套可分期，最长 2 年；视付款方式及银行而定，以 Enagic 官方及银行当时的条件为准。</p>
-        <a class="wa sm" href="https://wa.me/60125191988" data-p="Kangen Beauté">问 Kangen Beauté</a>
       </article>
 
       <article class="p wide" id="ukon">
@@ -560,8 +599,38 @@ img.img,.shot,.uk img{background:#f5f8fd;box-shadow:none;border:1px solid var(--
         <a class="wa sm" href="https://wa.me/60125191988" data-p="Kangen Ukon 姜黄系列">问 Ukon 姜黄系列</a>
       </article>
 
+      <article class="p" id="beaute">
+        <img class="banner" src="img/kangen-beaute.jpg" alt="Kangen Beauté 三步护肤系列：初光精华液、活力滋养霜、水晶安瓶霜" width="720" height="413" loading="lazy" decoding="async">
+        <div class="hd"><div><span class="tag">化妆品 · 护肤系列 · 马来西亚暂未上市</span><h3>Kangen Beauté</h3></div><div class="pr"><small>RM</small>3,680 起</div></div>
+        <p class="soon">马来西亚暂未上市。想先了解，或上市时通知你，可以 WhatsApp 我。</p>
+        <p>Enagic 的化妆品护肤系列，三步护肤，早晚都可以使用。</p>
+        <ul>
+          <li><span>Step 1</span><b>初光精华液 First Light Essence</b></li>
+          <li><span>Step 2</span><b>活力滋养霜 Vital Rich Cream</b></li>
+          <li><span>Step 3</span><b>水晶安瓶霜 Crystal Ampoule Cream</b></li>
+        </ul>
+        <div class="uk one"><div><h4>配套（1 套 = 以上 3 步）</h4><dl>
+            <dt>DD</dt><dd>2 套</dd><dd class="r">RM3,680</dd>
+            <dt>SIGMA</dt><dd>6 套</dd><dd class="r">RM9,980</dd></dl></div></div>
+        <p class="small">Kangen Beauté 属于化妆品，不是药物，不作任何医疗或治疗宣称。使用方式以官方产品说明为准。</p>
+        <p class="small">DD 配套可分期 1 至 3 年；SIGMA 配套可分期，最长 2 年；视付款方式及银行而定，以 Enagic 官方及银行当时的条件为准。</p>
+        <a class="wa sm" href="https://wa.me/60125191988" data-p="Kangen Beauté">上市时通知我</a>
+      </article>
+
     </div>
     <p class="small pnote">以上价格以最新官方价格为准，如有运费或安装费会另外说明。</p>
+  </div>
+</section>
+
+<section class="biz" id="service">
+  <div class="w">
+    <div class="card">
+      <span class="kick">售后服务</span>
+      <h3 style="font-size:21px;margin:6px 0 8px">Kangen 水机每年深层清洗保养</h3>
+      <p class="small" style="font-size:16px">已经在用 Kangen 水机？我每年提供一次水机深层清洗保养服务，由我（Hanson）亲自处理。</p>
+      <p class="small">服务内容、预约时间和费用，可以先 WhatsApp 我了解。</p>
+      <a class="wa sm" href="https://wa.me/60125191988" data-p="水机每年深层清洗服务">问深层清洗服务</a>
+    </div>
   </div>
 </section>
 
@@ -658,6 +727,58 @@ img.img,.shot,.uk img{background:#f5f8fd;box-shadow:none;border:1px solid var(--
 {
   const WA = 'https://wa.me/60125191988';
   const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>';
+  const specs = {
+    k8: [
+      ['型号','Kangen 8（K8）'],
+      ['给水规格和连接','单向分流器'],
+      ['电源额定电流','100–240 V AC，50/60 Hz，1.6 A'],
+      ['主机尺寸','约 高 34.5 × 宽 28.0 × 深 14.7 cm'],
+      ['主机重量','5 公斤（11 磅）'],
+      ['电解系统','连续电解系统（内置流量感应器）'],
+      ['还原水出水量','0.92 加仑/分钟（3.5 公升/分钟），水压 14.3 psi / 100 kPa'],
+      ['强酸性水出水量','0.34 加仑/分钟（1.3 公升/分钟），水压 14.3 psi / 100 kPa'],
+      ['电解容量设定','7 段：3 段还原水（约 pH8.5 / pH9.0 / pH9.5）、净水（约 pH7.0）、美容水（约 pH6.0）、强酸性水（约 pH2.5）、强还原水（约 pH11.0）'],
+      ['ORP（氧化还原电位）','最高可达约 -850 mV（视水质及设定而定）'],
+      ['电解槽自动清洗','还原水或美容水使用超过 10 分钟时（清洗 10 秒）；设备未使用超过 24 小时（清洗 30 秒）'],
+      ['电解系统材质','镀铂钛'],
+      ['电解板','8 片'],
+      ['主滤芯','FC1（约 6,000 公升）'],
+      ['过滤材料','颗粒状活性碳、亚硫酸钙'],
+      ['可过滤物质','氯、臭味，达到 1,500 加仑'],
+      ['未过滤物质','自来水中金属离子／盐'],
+      ['滤芯更换周期','过水时间 1 年或过水量 6,000 公升时（因地区和水质而异）'],
+      ['适用水压','50–500 kPa（约 0.5–5 kgf/cm²）'],
+      ['适用水温','5–35 °C（41–95 °F）'],
+      ['电解促进液（用于生成强酸性水）','强制溶解加入型'],
+      ['电解促进液（氯化钠）补充提示','语音指导、LCD 显示'],
+      ['保护装置','可更换的电流保险丝 250 V，3.15 A'],
+      ['探测装置','检测温度上升和热水']
+    ],
+    super501: [
+      ['型号','LeveLuk SUPER501（TYH-501）'], ['给水规格和连接','螺帽管线连接，含供水电磁阀'],
+      ['主机尺寸','约 高 38.3 × 宽 35.2 × 深 29.0 cm'], ['主机重量','10.2 公斤'],
+      ['电解系统','连续电解系统（双系统电解槽）'],
+      ['出水量','还原水 5.0–8.0 公升/分钟；酸性水 1.5–2.5 公升/分钟；强酸性水 1.5 公升/分钟；强还原水 1.2 公升/分钟'],
+      ['生成水模式','7 段：3 段还原水（约 pH8.5 / pH9.0 / pH9.5）、净水（约 pH7.0）、酸性水（约 pH6.0）、强酸性水（约 pH2.5）、强还原水（约 pH11.0）'],
+      ['电解槽清洗','自动清洗（含手动清洗功能）'], ['电极和电解槽材质','镀铂钛'],
+      ['过滤材料','颗粒状活性炭、亚硫酸钙'], ['可过滤物质','溶解铅、余氯、氯味及红锈'],
+      ['未过滤物质','自来水中的金属离子／盐'], ['滤芯过滤量','约 6,000 公升'], ['适用水压','50–500 kPa'],
+      ['电解促进液（用于生成强酸性水）','氯化钠泵浦添加式'],
+      ['电解促进液补充提示','盐水不足指示灯提示；氯化钠用完时机器自动停止'],
+      ['保护装置','过电流／过电压控制回路、防热保护器（设定温度 80 °C）；热水：电热调节器']
+    ]
+  };
+  // SD501 DX and JRIV: same as K8 except model, size, weight and plates (Hanson, Dec 15)
+  const fromK8 = (model, size, weight, plates, orp) => specs.k8.map(([k, v]) => [k,
+    k === '型号' ? model : k === '主机尺寸' ? size : k === '主机重量' ? weight : k === '电解板' ? plates : k.startsWith('ORP') ? orp : v]);
+  specs.sd501dx = fromK8('LeveLuk SD501 DX', '约 高 33.4 × 宽 28.0 × 深 14.5 cm', '5.4 公斤', '7 片', '最高可达约 -800 mV（视水质及设定而定）');
+  specs.jriv = fromK8('LeveLuk Jr IV（JRIV）', '约 高 33.8 × 宽 26.4 × 深 17.1 cm', '6.3 公斤', '4 片', '最高可达约 -500 mV（视水质及设定而定）');
+  const specNotes = {
+    k8: '规格资料取自 Enagic 台湾版说明书，马来西亚型号或有差异，以官方为准。为了改进产品，规格和设计会有所变化，恕不另行通知。电解力和过滤器寿命在很大程度上取决于水质和设备的使用方法。资料来源：Kangen 8 操作说明书（繁体中文版）规格页；电解板片数、主滤芯型号及 ORP 数值由 Hanson 提供。',
+    super501: '规格资料取自 Enagic 台湾版说明书，马来西亚型号或有差异，以官方为准。为了改进产品，规格和设计会有所变化，恕不另行通知。资料来源：LeveLuk Super501 操作手册（台湾繁体中文版）标准规格页；滤芯过滤量由 Hanson 提供。该手册为 120 V 版本，所以电源、功率和保险丝规格未列出，以马来西亚版本为准。出水量以当地水压和水质为准。',
+    sd501dx: '规格资料取自 Enagic 台湾版说明书，马来西亚型号或有差异，以官方为准。按 Hanson 说明，SD501 DX 除尺寸、重量和电解板外，其余规格与 K8 相同（参照 Kangen 8 操作说明书规格页）；尺寸和重量取自 LeveLuk SD501 DX 操作手册；电解板片数、主滤芯型号及 ORP 数值由 Hanson 提供。',
+    jriv: '规格资料取自 Enagic 台湾版说明书，马来西亚型号或有差异，以官方为准。按 Hanson 说明，JRIV 除尺寸、重量和电解板外，其余规格与 K8 相同（参照 Kangen 8 操作说明书规格页）；尺寸和重量取自 SD 系列操作手册 Jr IV 规格；电解板片数、主滤芯型号及 ORP 数值由 Hanson 提供。'
+  };
   const models = [
     ['Leveluk Kangen 8（K8）', 'K8', 21000, 'k8'],
     ['Leveluk SUPER501', 'SUPER501', 20680, 'super501'],
@@ -672,6 +793,7 @@ img.img,.shot,.uk img{background:#f5f8fd;box-shadow:none;border:1px solid var(--
         <div class="pr"><small>RM</small>${p.toLocaleString('en-MY')}</div>
         <div class="bar" aria-hidden="true"><i style="width:${Math.round(p / 21000 * 100)}%"></i></div>
       </div>
+      ${specs[f] ? `<details class="spec"><summary>查看 ${short} 规格</summary><dl>${specs[f].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><p class="note">${specNotes[f]}</p></details>` : ''}
       <a class="wa sm" href="${WA}" data-p="Leveluk ${short}">问 ${short} 详细规格</a>
     </article>`).join('');
 
@@ -686,6 +808,78 @@ img.img,.shot,.uk img{background:#f5f8fd;box-shadow:none;border:1px solid var(--
       try { if (window.fbq) fbq('track', 'Contact', { content_name: p }); } catch (e) {}
     });
   }
+
+
+  // ---- product gallery (Hanson, Dec 15): tiles with photo + name fly in one by one; tap opens the full details ----
+  (function () {
+    if (!window.HTMLDialogElement) return;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'sheet';
+    dlg.setAttribute('aria-label', '产品详情');
+    dlg.innerHTML = '<div class="bar2"><button type="button" class="x" aria-label="关闭">×</button></div><div class="sc"></div>';
+    document.body.append(dlg);
+    const sc = dlg.querySelector('.sc');
+    let back = null, cur = null;
+    const open = (a) => {
+      if (dlg.open) dlg.close();
+      back = document.createComment('p');
+      a.before(back);
+      a.classList.remove('folded');
+      a.classList.add('in');
+      sc.append(a);
+      cur = a;
+      sc.scrollTop = 0;
+      dlg.showModal();
+    };
+    dlg.addEventListener('close', () => {
+      if (cur && back) { back.replaceWith(cur); cur.classList.add('folded'); }
+      cur = null; back = null;
+    });
+    dlg.querySelector('.x').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    const byId = {};
+    const build = (wrap, arts) => {
+      const g = document.createElement('div');
+      g.className = 'gal fly';
+      arts.forEach((a, i) => {
+        const img = a.querySelector('img');
+        const h = a.querySelector('h3');
+        if (!img || !h) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tile';
+        b.style.setProperty('--d', (i * 140) + 'ms');
+        const name = h.textContent.trim();
+        const soon = a.id === 'beaute' ? '<span class="soon">暂未上市</span>' : '';
+        b.innerHTML = '<span class="ph"><img alt="" loading="lazy" decoding="async"></span><span class="nm"></span>' + soon + '<span class="go">点看内容和价钱</span>';
+        b.querySelector('img').src = img.getAttribute('src');
+        b.querySelector('.nm').textContent = name;
+        b.setAttribute('aria-label', name + '，点看内容和价钱');
+        b.addEventListener('click', () => open(a));
+        g.append(b);
+        a.classList.add('folded');
+        if (a.id) byId[a.id] = a;
+      });
+      wrap.before(g);
+      if ('IntersectionObserver' in window) {
+        const o = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { g.classList.add('in'); o.disconnect(); } }, { threshold: 0.12 });
+        o.observe(g);
+      } else g.classList.add('in');
+    };
+    const m4 = document.getElementById('m4');
+    if (m4) build(m4, [...m4.querySelectorAll('article.m')]);
+    const prods = document.querySelector('#more .prods');
+    if (prods) build(prods, [...prods.querySelectorAll(':scope > article.p')]);
+    const chips = document.querySelector('#more .chips');
+    if (chips) chips.classList.add('folded');
+    // links like #emguarde open that product's details
+    const go = (id) => { const a = byId[id]; if (a) { open(a); return true; } return false; };
+    document.addEventListener('click', (e) => {
+      const l = e.target.closest && e.target.closest('a[href^="#"]');
+      if (l && go(l.getAttribute('href').slice(1))) e.preventDefault();
+    });
+    if (location.hash) go(location.hash.slice(1));
+  })();
 
   const yrs = document.getElementById('yrs');
   const n = new Date().getFullYear() - 2018;
@@ -734,6 +928,96 @@ img.img,.shot,.uk img{background:#f5f8fd;box-shadow:none;border:1px solid var(--
       addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(lean); } }, { passive: true });
       lean();
     }
+  }
+
+
+
+  // hero product spot: every product photo flies past, one after another (right in, left out)
+  const pod = document.querySelector('.stage .pod'), cap = document.querySelector('.stage .cap');
+  if (pod && cap && !still) {
+    const list = [['k8', 'Leveluk K8'], ['super501', 'Leveluk SUPER501'], ['sd501dx', 'Leveluk SD501 DX'], ['jriv', 'Leveluk JRIV'],
+      ['emguarde', 'emGuarde'], ['emguarde-portable', 'emGuarde Portable'], ['anespa-dx', 'Anespa DX'], ['kangen-air', 'Kangen Air'],
+      ['ukon-sigma-softgels', 'Kangen Ukon 姜黄'], ['kangen-beaute', 'Kangen Beauté · 暂未上市']];
+    const src = (f) => f === 'emguarde-portable' ? 'img/hero/emguarde-portable-1unit.jpg' : 'img/hero/' + f + (f === 'emguarde' ? '.png' : '.jpg');
+    list.forEach(([f]) => { const im = new Image(); im.src = src(f); });
+    let front = pod.querySelector('img');
+    let back = front.cloneNode();
+    back.removeAttribute('fetchpriority');
+    front.src = src(list[0][0]);
+    const scene = new Set(['k8', 'super501', 'sd501dx', 'jriv', 'emguarde', 'emguarde-portable']);
+    front.classList.add('on', 'full');
+    pod.append(back);
+    pod.classList.add('sw');
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      i = (i + 1) % list.length;
+      back.classList.add('reset');
+      back.classList.remove('out', 'on');
+      back.classList.toggle('dark', list[i][0] === 'kangen-beaute');
+      back.classList.toggle('full', scene.has(list[i][0]));
+      back.src = src(list[i][0]);
+      void back.offsetWidth;
+      back.classList.remove('reset');
+      back.classList.add('on');
+      front.classList.remove('on');
+      front.classList.add('out');
+      [front, back] = [back, front];
+      cap.classList.add('fade');
+      setTimeout(() => { cap.textContent = list[i][1]; cap.classList.remove('fade'); }, 450);
+    }, 3200);
+  }
+
+  // hero banner: the picture sways slowly like soft sea waves (drawn in thin strips with a gentle sine offset)
+  const wv = document.getElementById('wv');
+  if (wv && wv.getContext && wv.getContext('2d') && !still) {
+    const hero = wv.parentElement, wctx = wv.getContext('2d');
+    const pic = new Image();
+    let W = 0, H = 0, dpr = 1, on = false, tt = 0;
+    const wide = matchMedia('(min-width:760px)');
+    const readBg = () => {
+      hero.classList.remove('wave');
+      const cs = getComputedStyle(hero);
+      const first = (v) => v.split(/,(?![^(]*\))/)[0].trim();
+      const grad = cs.backgroundImage.split(/,\s*(?=url\()/)[0];
+      hero.style.setProperty('--grad', grad);
+      hero.style.setProperty('--gsz', first(cs.backgroundSize));
+      hero.style.setProperty('--gpos', first(cs.backgroundPosition));
+      hero.classList.add('wave');
+    };
+    const fit = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      wv.width = Math.round(W * dpr); wv.height = Math.round(H * dpr);
+      wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      readBg();
+    };
+    const draw = () => {
+      const vw = innerWidth / 100;
+      const big = wide.matches;
+      const dw = (big ? W : W * 1.8) * 1.04;            // a little wider so the moving edges never show
+      const dh = dw * pic.naturalHeight / pic.naturalWidth;
+      const x0 = (W - dw) / 2, y0 = (big ? 0 : 10 * vw) - dh * 0.02;
+      const sy = pic.naturalHeight / dh;
+      wctx.clearRect(0, 0, W, H);
+      const step = 3;
+      for (let y = 0; y < dh && y0 + y < H; y += step) {
+        const k = y / dh;                                  // waves grow a little toward the bottom
+        const dx = Math.sin(y / 70 + tt * 1.1) * (2.5 + 4 * k) + Math.sin(y / 23 - tt * 0.7) * (0.8 + 1.2 * k);
+        const dy = Math.sin(tt * 0.6 + y / 160) * 1.5;
+        wctx.drawImage(pic, 0, y * sy, pic.naturalWidth, step * sy + 1, x0 + dx, y0 + y + dy, dw, step + 0.6);
+      }
+    };
+    const tick = () => { if (!on) return; tt += 0.016; draw(); requestAnimationFrame(tick); };
+    pic.onload = () => {
+      fit(); draw();
+      addEventListener('resize', () => { fit(); draw(); }, { passive: true });
+      const go = () => { if (!on) { on = true; tick(); } };
+      new IntersectionObserver((es) => { if (es[0].isIntersecting && !document.hidden) go(); else on = false; }).observe(hero);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) on = false; else go(); });
+      go();
+    };
+    pic.src = 'img/hero-banner.jpg';
   }
 
   // hero: soft rising light bubbles and a flowing light wave, drawn on one small canvas
