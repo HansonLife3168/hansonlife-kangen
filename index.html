@@ -559,7 +559,7 @@ body:has(dialog.sheet[open]){overflow:hidden}
       </article>
 
       <article class="p" id="air">
-        <img class="shot" src="img/kangen-air.jpg" alt="Enagic Kangen Air 产品图" width="520" height="520" loading="lazy" decoding="async">
+        <img class="shot scene" src="img/kangen-air-scene.jpg" alt="Enagic Kangen Air 产品图，一套 4 台" width="800" height="1000" loading="lazy" decoding="async">
         <div class="hd"><div><span class="tag">室内空气</span><h3>Kangen Air</h3></div><div class="pr"><small>RM</small>6,200</div></div>
         <ul>
           <li><span>每套</span><b>4 台</b></li>
@@ -938,13 +938,13 @@ body:has(dialog.sheet[open]){overflow:hidden}
     const list = [['k8', 'Leveluk K8'], ['super501', 'Leveluk SUPER501'], ['sd501dx', 'Leveluk SD501 DX'], ['jriv', 'Leveluk JRIV'],
       ['emguarde', 'emGuarde'], ['emguarde-portable', 'emGuarde Portable'], ['anespa-dx', 'Anespa DX'], ['kangen-air', 'Kangen Air'],
       ['ukon-sigma-softgels', 'Kangen Ukon 姜黄'], ['kangen-beaute', 'Kangen Beauté · 暂未上市']];
-    const src = (f) => f === 'emguarde-portable' ? 'img/hero/emguarde-portable-1unit.jpg' : f === 'anespa-dx' ? 'img/hero/anespa-dx-scene.jpg' : 'img/hero/' + f + (f === 'emguarde' ? '.png' : '.jpg');
+    const src = (f) => f === 'emguarde-portable' ? 'img/hero/emguarde-portable-1unit.jpg' : f === 'anespa-dx' ? 'img/hero/anespa-dx-scene.jpg' : f === 'kangen-air' ? 'img/hero/kangen-air-scene.jpg' : 'img/hero/' + f + (f === 'emguarde' ? '.png' : '.jpg');
     list.forEach(([f]) => { const im = new Image(); im.src = src(f); });
     let front = pod.querySelector('img');
     let back = front.cloneNode();
     back.removeAttribute('fetchpriority');
     front.src = src(list[0][0]);
-    const scene = new Set(['k8', 'super501', 'sd501dx', 'jriv', 'emguarde', 'emguarde-portable', 'anespa-dx']);
+    const scene = new Set(['k8', 'super501', 'sd501dx', 'jriv', 'emguarde', 'emguarde-portable', 'anespa-dx', 'kangen-air']);
     front.classList.add('on', 'full');
     pod.append(back);
     pod.classList.add('sw');
