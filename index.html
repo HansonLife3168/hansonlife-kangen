@@ -550,7 +550,7 @@ body:has(dialog.sheet[open]){overflow:hidden}
       </article>
 
       <article class="p" id="anespa">
-        <img class="shot" src="img/anespa-dx.jpg" alt="Enagic Anespa DX 家用沐浴设备产品图" width="520" height="518" loading="lazy" decoding="async">
+        <img class="shot scene" src="img/anespa-dx-scene.jpg" alt="Enagic Anespa DX 家用沐浴设备产品图" width="800" height="1000" loading="lazy" decoding="async">
         <div class="hd"><div><span class="tag">家庭沐浴</span><h3>Anespa DX</h3></div><div class="pr"><small>RM</small>10,000</div></div>
         <p>滤芯采用来自日本温泉地区的矿石，让你在家沐浴时也有日式温泉般的感受。</p>
         <p class="small">它是家庭沐浴用水设备，不等同天然温泉，也没有经证实的医疗功效。</p>
@@ -938,13 +938,13 @@ body:has(dialog.sheet[open]){overflow:hidden}
     const list = [['k8', 'Leveluk K8'], ['super501', 'Leveluk SUPER501'], ['sd501dx', 'Leveluk SD501 DX'], ['jriv', 'Leveluk JRIV'],
       ['emguarde', 'emGuarde'], ['emguarde-portable', 'emGuarde Portable'], ['anespa-dx', 'Anespa DX'], ['kangen-air', 'Kangen Air'],
       ['ukon-sigma-softgels', 'Kangen Ukon 姜黄'], ['kangen-beaute', 'Kangen Beauté · 暂未上市']];
-    const src = (f) => f === 'emguarde-portable' ? 'img/hero/emguarde-portable-1unit.jpg' : 'img/hero/' + f + (f === 'emguarde' ? '.png' : '.jpg');
+    const src = (f) => f === 'emguarde-portable' ? 'img/hero/emguarde-portable-1unit.jpg' : f === 'anespa-dx' ? 'img/hero/anespa-dx-scene.jpg' : 'img/hero/' + f + (f === 'emguarde' ? '.png' : '.jpg');
     list.forEach(([f]) => { const im = new Image(); im.src = src(f); });
     let front = pod.querySelector('img');
     let back = front.cloneNode();
     back.removeAttribute('fetchpriority');
     front.src = src(list[0][0]);
-    const scene = new Set(['k8', 'super501', 'sd501dx', 'jriv', 'emguarde', 'emguarde-portable']);
+    const scene = new Set(['k8', 'super501', 'sd501dx', 'jriv', 'emguarde', 'emguarde-portable', 'anespa-dx']);
     front.classList.add('on', 'full');
     pod.append(back);
     pod.classList.add('sw');
