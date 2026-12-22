@@ -142,6 +142,19 @@ dl.spec dd{margin:0;font-weight:500}
 .card .wa{padding:9px 10px;font-size:14px;box-shadow:none}
 .card .wa svg{width:18px;height:18px}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
+.tile{appearance:none;border:1px solid var(--line);background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s}
+.tile:active{transform:scale(.98)}
+.tile img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.tile b{font-size:15.5px;line-height:1.35}
+.tile span{font-size:13px;font-weight:700;color:var(--acc)}
+.tile span::after{content:" →"}
+.tile.big b{font-size:18px}
+#sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92vh;border-radius:24px 24px 0 0;background:#fff;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+#sheet::backdrop{background:rgba(10,24,16,.55)}
+#sheet .body{padding:14px 14px 22px;overflow:auto;max-height:92vh}
+#sheet .fcard{border:0;padding:0}
+#sheet .x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer}
+@media(min-width:760px){#sheet{margin:auto;border-radius:24px}}
 /* company */
 .co .facts{display:grid;gap:12px;margin-top:18px}
 .fact{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff}
@@ -217,16 +230,20 @@ footer{padding-bottom:90px}
   <div class="w">
     <span class="kick">主打产品</span>
     <h2>主打：Tera-P90 和 Tera-P90+</h2>
-    <p class="small">想知道价钱、哪一款最适合你家，WhatsApp 问我。</p>
+    <p class="small">点一下看内容和价钱。想知道哪一款最适合你家，WhatsApp 问我。</p>
 
     <div class="fgrid">
-      <article class="fcard">
+      <button class="tile big" type="button" data-f="tera-p90"><img src="img/tera-p90.jpg" alt="OLYLIFE Tera-P90" width="800" height="600" loading="lazy" decoding="async"><b>OlyLife Tera-P90</b><span>点看内容和价钱</span></button>
+      <button class="tile big" type="button" data-f="tera-p90plus"><img src="img/tera-p90plus.jpg" alt="OLYLIFE Tera-P90+" width="800" height="600" loading="lazy" decoding="async"><b>OlyLife THz Tera-P90+</b><span>点看内容和价钱</span></button>
+    </div>
+    <div hidden id="fdetails">
+      <article class="fcard" id="d-tera-p90">
         <img src="img/tera-p90.jpg" alt="OLYLIFE THz Tera-P90" width="800" height="600" loading="lazy" decoding="async">
         <div>
           <span class="tag">健康家电</span>
           <h3>OlyLife Tera-P90</h3>
           <p class="small" style="margin-top:4px">为你带来平衡放松的养生科技。OlyLife THz Tera-P90 是一款养生装置，透过频率技术支援放松与整体身心健康。结合脉冲电磁场（PEMF）技术与太赫兹频率模式，有助配合身体自然平衡，作为健康生活方式的一部分，带来平静焕活的体验。</p>
-          <div class="ask" style="font-weight:700;color:var(--acc)">价钱请 WhatsApp 询问</div>
+          <div class="price">1,000<small style="margin-left:3px">美元</small></div>
         </div>
         <details>
           <summary>Tera-P90 技术和配件</summary>
@@ -257,13 +274,13 @@ footer{padding-bottom:90px}
         <a class="wa full" href="https://wa.me/60125191988" data-p="Tera-P90">问 Tera-P90</a>
       </article>
 
-      <article class="fcard">
+      <article class="fcard" id="d-tera-p90plus">
         <img src="img/tera-p90plus.jpg" alt="OLYLIFE THz Tera-P90+" width="800" height="600" loading="lazy" decoding="async">
         <div>
           <span class="tag">健康家电</span>
           <h3>OlyLife THz Tera-P90+</h3>
           <p class="small" style="margin-top:4px">多技术养生系统，专为提供全面而可个人化调整的放松体验而设。结合脉冲电磁场（PEMF）与频率技术，并配以专属养生配件，P90+ 将主机、冻龄美容仪及 Revitaluxe 按摩器整合于一个系统，照顾你的放松、舒适、美容及日常自我护理需要。</p>
-          <div class="ask" style="font-weight:700;color:var(--acc)">价钱请 WhatsApp 询问</div>
+          <div class="price">1,500<small style="margin-left:3px">美元</small></div>
         </div>
         <details>
           <summary>Tera-P90+ 产品特色与技术</summary>
@@ -276,6 +293,21 @@ footer{padding-bottom:90px}
             <dt>其他</dt><dd>红外线遥控；内置保险丝保护，作为额外安全设计</dd>
           </dl>
         </details>
+        <details class="warn">
+          <summary>Tera-P90+ 注意事项：这些人不可使用</summary>
+          <ol>
+            <li>心脏病人</li>
+            <li>孕妇、婴幼儿</li>
+            <li>肺功能障碍者</li>
+            <li>意识有障碍者</li>
+            <li>体温超过 37°C 的人</li>
+            <li>使用维持生命的人工心肺机等设备者</li>
+            <li>有出血倾向者（例如子宫肌瘤患者、月经期间）</li>
+            <li>热敏感不明显者（例如椎间盘突出压迫神经，导致下肢感觉不敏感）</li>
+            <li>植有心脏起搏器的患者，以及携带其他金属人造器官或金属植入物者</li>
+          </ol>
+          <p class="small">以上摘自 P90 说明书，P90 与 P90+ 相同。使用前请先看说明书，有疑问请先问医生。</p>
+        </details>
         <a class="wa full" href="https://wa.me/60125191988" data-p="Tera-P90+">问 Tera-P90+</a>
       </article>
 
@@ -287,9 +319,9 @@ footer{padding-bottom:90px}
   <div class="w">
     <span class="kick">全系列产品</span>
     <h2>OLYLIFE 有哪些产品？</h2>
-    <p class="small">分成健康家电、健康食品、健康日用品三类。每样都可以单独 WhatsApp 问我价格和用法。</p>
+    <p class="small">分成健康家电、健康食品、健康日用品三类。点一下看内容和价钱，每样都可以单独 WhatsApp 问我。</p>
     <div id="groups"></div>
-    <p class="note">价钱请 WhatsApp 询问。产品功能、规格及使用方式以 OLYLIFE 官方资料为准。</p>
+    <p class="note">价格为美元价，以 OLYLIFE 最新官方价格为准；没有标价的请 WhatsApp 询问。产品功能、规格及使用方式以 OLYLIFE 官方资料为准。</p>
   </div>
 </section>
 
@@ -356,6 +388,8 @@ footer{padding-bottom:90px}
   </div>
 </footer>
 
+<dialog id="sheet" aria-label="产品详情"><button class="x" type="button" aria-label="关闭">×</button><div class="body"></div></dialog>
+
 <div class="stick"><a class="wa" href="https://wa.me/60125191988" data-p="底部按钮">WhatsApp 问 Hanson</a></div>
 
 <script>
@@ -366,14 +400,14 @@ footer{padding-bottom:90px}
   // all products, in Hanson's three groups (descriptions only say what the product is and its technology)
   const groups = [
     ['健康家电', 'Health Appliances', [
-      ['tera-p90', 'Tera-P90', '为你带来平衡放松的养生科技：结合脉冲电磁场（PEMF）与太赫兹频率模式，支援放松与整体身心健康。', ''],
-      ['tera-p90plus', 'Tera-P90+', '多技术养生系统：主机、冻龄美容仪及 Revitaluxe 按摩器整合于一个系统。', ''],
-      ['c1-warm-pad', 'C1 温热垫（Circle 1）', '多技术温热养生系统，带来无接触养生体验；配备外置超声波探头，兼容 Tera P90+ 配件。', ''],
-      ['shaken-massager', 'Shaken 按摩器', '智能养生按摩装置：腰间穿戴，结合超声波震动、温和热能、射频、红光、按摩及脉冲电磁场技术。', ''],
-      ['galaxy-g1-max', 'Galaxy G1-MAX', '进阶护眼与养生技术：智能养生穿戴装置，配合放松、冥想、护眼及晨间养生习惯，支援 OtraLive App。', ''],
-      ['vitality-wand', 'OlyLife 活力棒', '频率养生装置：超长波频率技术、温和温感及气压按摩，一键操作、可调温度，随附智能支架可免提使用。', ''],
-      ['spring-water-swmax', '活泉水 SWMAX', '智能个人化用水系统：净化、矿物质添加、富氢水、即热及智能出水，可透过智能手环与 OtraLive 连接。', ''],
-      ['spring-water-swlite', '活泉水 SWLITE', 'H Bar 全新进化，更大、升级、同价：提供富氢水，满足日常补水，家居或办公室使用都方便。', ''],
+      ['tera-p90', 'Tera-P90', '为你带来平衡放松的养生科技：结合脉冲电磁场（PEMF）与太赫兹频率模式，支援放松与整体身心健康。', '1,000 美元'],
+      ['tera-p90plus', 'Tera-P90+', '多技术养生系统：主机、冻龄美容仪及 Revitaluxe 按摩器整合于一个系统。', '1,500 美元'],
+      ['c1-warm-pad', 'C1 温热垫（Circle 1）', '多技术温热养生系统，带来无接触养生体验；配备外置超声波探头，兼容 Tera P90+ 配件。', '2,000 美元'],
+      ['shaken-massager', 'Shaken 按摩器', '智能养生按摩装置：腰间穿戴，结合超声波震动、温和热能、射频、红光、按摩及脉冲电磁场技术。', '1,000 美元'],
+      ['galaxy-g1-max', 'Galaxy G1-MAX', '进阶护眼与养生技术：智能养生穿戴装置，配合放松、冥想、护眼及晨间养生习惯，支援 OtraLive App。', '500 美元'],
+      ['vitality-wand', 'OlyLife 活力棒', '频率养生装置：超长波频率技术、温和温感及气压按摩，一键操作、可调温度，随附智能支架可免提使用。', '600 美元'],
+      ['spring-water-swmax', '活泉水 SWMAX', '智能个人化用水系统：净化、矿物质添加、富氢水、即热及智能出水，可透过智能手环与 OtraLive 连接。', '2,000 美元'],
+      ['spring-water-swlite', '活泉水 SWLITE', 'H Bar 全新进化，更大、升级、同价：提供富氢水，满足日常补水，家居或办公室使用都方便。', '600 美元'],
       ['smart-bracelet', '智能健康手环 + OtraLive App', '你养生旅程的智能中枢：手环收集你的个人养生信息，OtraLive 分析数据，在兼容的 OlyLife 产品间带来更个人化的体验。', ''],
       ['a9', 'A9', '高浓度负氧离子设备，“把巴马空气搬回家”。', ''],
       ['oly-watch', 'OLY-WATCH', '主动式可穿戴 AI 健康管理手表。', '']
@@ -383,38 +417,73 @@ footer{padding-bottom:90px}
       ['o-live', 'O-LIVE', '元葆 人参姜黄多肽饮。', '']
     ]],
     ['健康日用品', 'Health Daily Necessities', [
-      ['skyline-sl6', 'OlyLife Skyline SL-6', '智能云感卫生巾：整合先进透气层、磁力物料组件及远红外线陶瓷与石墨烯物料，保持干爽、通气及舒适佩戴体验。', '']
+      ['skyline-sl6', 'OlyLife Skyline SL-6', '智能云感卫生巾：整合先进透气层、磁力物料组件及远红外线陶瓷与石墨烯物料，保持干爽、通气及舒适佩戴体验。', '500 美元']
     ]]
   ];
   // photos: poster products are 4:3 crops; the company-PDF ones use their 4:3 white versions
   const pic = (f) => ['a9', 'oly-watch', 'cc-drink', 'o-live'].includes(f) ? 'img/' + f + '-43.jpg' : 'img/' + f + '.jpg';
 
   const box = document.getElementById('groups');
+  const byF = {};
+  groups.forEach(([g, , items]) => items.forEach(([f, name, d, price]) => { byF[f] = { g, name, d, price }; }));
   box.innerHTML = groups.map(([g, en, items]) => `
     <div class="group">
       <h3 class="gh">${g}<span>${en}</span></h3>
-      <div class="grid">${items.map(([f, name, d, price]) => `
-        <article class="card" id="${f}">
+      <div class="grid">${items.map(([f, name]) => `
+        <button class="tile" type="button" data-f="${f}" id="${f}">
           <img src="${pic(f)}" alt="OLYLIFE ${name}" width="800" height="600" loading="lazy" decoding="async">
-          <h4>${name}</h4>
-          <p>${d}</p>
-          ${price ? `<div class="price" style="font-size:20px">${price.replace(' 美元', '<small style="margin-left:3px">美元</small>')}</div>` : '<div class="ask">价钱请 WhatsApp 询问</div>'}
-          <a class="wa" href="${WA}" data-p="${name}">问 ${name}</a>
-        </article>`).join('')}
+          <b>${name}</b><span>点看内容和价钱</span>
+        </button>`).join('')}
       </div>
     </div>`).join('');
 
-  for (const a of document.querySelectorAll('a.wa, a.wa-link')) {
-    const p = a.dataset.p || '产品';
-    const label = /首屏|页尾|底部|顶部/.test(p) ? 'OLYLIFE 产品' : 'OLYLIFE ' + p;
-    a.href = WA + '?text=' + encodeURIComponent('你好 Hanson，我在网页看到 ' + label + '，想了解更多。');
-    a.target = '_blank';
-    a.rel = 'noopener';
-    if (a.classList.contains('wa')) a.insertAdjacentHTML('afterbegin', icon);
-    a.addEventListener('click', () => {
-      try { if (window.fbq) fbq('track', 'Contact', { content_name: 'OLYLIFE ' + p }); } catch (e) {}
-    });
-  }
+  const wire = (root) => {
+    for (const a of root.querySelectorAll('a.wa, a.wa-link')) {
+      if (a.dataset.wired) continue;
+      a.dataset.wired = '1';
+      const p = a.dataset.p || '产品';
+      const label = /首屏|页尾|底部|顶部/.test(p) ? 'OLYLIFE 产品' : 'OLYLIFE ' + p;
+      a.href = WA + '?text=' + encodeURIComponent('你好 Hanson，我在网页看到 ' + label + '，想了解更多。');
+      a.target = '_blank';
+      a.rel = 'noopener';
+      if (a.classList.contains('wa')) a.insertAdjacentHTML('afterbegin', icon);
+      a.addEventListener('click', () => {
+        try { if (window.fbq) fbq('track', 'Contact', { content_name: 'OLYLIFE ' + p }); } catch (e) {}
+      });
+    }
+  };
+  wire(document);
+
+  // product sheet (Hanson, Dec 22): the page shows photos and names; content and price show after a tap
+  const sheet = document.getElementById('sheet'), body = sheet.querySelector('.body'), keep = document.getElementById('fdetails');
+  let moved = null;
+  const detail = (f) => {
+    const p = byF[f];
+    return `<article class="fcard">
+      <img src="${pic(f)}" alt="OLYLIFE ${p.name}" width="800" height="600" decoding="async">
+      <div>
+        <span class="tag">${p.g}</span>
+        <h3>${p.name}</h3>
+        <p class="small" style="margin-top:4px">${p.d}</p>
+        ${p.price ? `<div class="price">${p.price.replace(' 美元', '<small style="margin-left:3px">美元</small>')}</div>` : '<div class="ask" style="font-weight:700;color:var(--acc)">价钱请 WhatsApp 询问</div>'}
+      </div>
+      <a class="wa full" href="${WA}" data-p="${p.name}">问 ${p.name}</a>
+    </article>`;
+  };
+  const open = (f) => {
+    const big = document.getElementById('d-' + f);
+    if (big) { moved = big; body.replaceChildren(big); }
+    else if (byF[f]) { body.innerHTML = detail(f); wire(body); }
+    else return;
+    if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', '');
+    body.scrollTop = 0;
+  };
+  sheet.addEventListener('close', () => { if (moved) { keep.append(moved); moved = null; } body.replaceChildren(); });
+  sheet.querySelector('.x').addEventListener('click', () => sheet.close ? sheet.close() : sheet.removeAttribute('open'));
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+  document.addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (t) open(t.dataset.f); });
+  const fromHash = () => { const f = decodeURIComponent(location.hash.slice(1)); if (f && (byF[f] || document.getElementById('d-' + f))) open(f); };
+  fromHash();
 
   // hero carousel: every product slides past, one after another (right in, left out)
   const list = groups.flatMap(([g, , items]) => items.map(([f, name, , price]) => [f, name, g, price]));
