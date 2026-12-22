@@ -143,6 +143,10 @@ dl.spec dd{margin:0;font-weight:500}
 .tile span{font-size:13px;font-weight:700;color:var(--acc)}
 .tile span::after{content:" →"}
 .tile.big b{font-size:18px}
+.st{display:inline-block;align-self:flex-start;font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;line-height:1.5}
+.st.now{background:#e3f4e8;color:#1d7a3c}
+.st.soon{background:#eef0f2;color:#5b6470}
+.fcard h3 + .st{margin:4px 0 2px}
 #sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92vh;border-radius:24px 24px 0 0;background:#fff;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
 #sheet::backdrop{background:rgba(10,24,16,.55)}
 #sheet .body{padding:14px 14px 22px;overflow:auto;max-height:92vh}
@@ -379,7 +383,7 @@ footer{padding-bottom:90px}
     <ul>
       <li>免责声明：OlyLife 产品为支援整体健康的养生装置，并非用作诊断、治疗、治愈或预防任何疾病。产品功能与供应情况可能因市场而异。最终价格将包括运费及适用税项。</li>
       <li>每个人的使用体验不同，使用前请看说明书的注意事项。</li>
-      <li>PEMF、太赫兹波、射频、红光、负氧离子、富氢等是产品的技术特征，不代表已证实的人体健康效果。请按照官方说明书使用，并留意说明书的注意事项。</li>
+      <li>PEMF、太赫兹波、射频、红光、富氢等是产品的技术特征，不代表已证实的人体健康效果。请按照官方说明书使用，并留意说明书的注意事项。</li>
       <li>健康食品不能代替正常饮食或药物。</li>
             <li>OLYLIFE 事业收入并无保证，实际结果取决于个人投入、经营能力、市场情况及相关制度。</li>
       <li>本页由 Hanson Chew（HANSON LIFE · HYDROGEN HI-TECH ENTERPRISE）制作，并非 OLYLIFE 官方网站，内容不代表 OLYLIFE 公司官方立场。</li>
@@ -408,7 +412,6 @@ footer{padding-bottom:90px}
       ['spring-water-swmax', '活泉水 SWMAX', '智能个人化用水系统：净化、矿物质添加、富氢水、即热及智能出水，可透过智能手环与 OtraLive 连接。', '2,000 美元'],
       ['spring-water-swlite', '活泉水 SWLITE', 'H Bar 全新进化，更大、升级、同价：提供富氢水，满足日常补水，家居或办公室使用都方便。', '600 美元'],
       ['smart-bracelet', '智能健康手环 + OtraLive App', '你养生旅程的智能中枢：手环收集你的个人养生信息，OtraLive 分析数据，在兼容的 OlyLife 产品间带来更个人化的体验。', ''],
-      ['a9', 'A9', '高浓度负氧离子设备，“把巴马空气搬回家”。', ''],
       ['oly-watch', 'OLY-WATCH', '主动式可穿戴 AI 健康管理手表。', '']
     ]],
     ['健康食品', 'Health Supplements', [
@@ -420,8 +423,13 @@ footer{padding-bottom:90px}
     ]]
   ];
   // photos: poster products are 4:3 crops; the company-PDF ones use their 4:3 white versions
-  const pic = (f) => ['a9', 'oly-watch', 'cc-drink', 'o-live'].includes(f) ? 'img/' + f + '-43.jpg' : 'img/' + f + '.jpg';
+  const pic = (f) => ['oly-watch', 'cc-drink', 'o-live'].includes(f) ? 'img/' + f + '-43.jpg' : 'img/' + f + '.jpg';
 
+  // stock (Hanson, Dec 22): these are in stock now; the rest launch in 2027; OLY-WATCH has no label yet
+  const NOW = ['tera-p90', 'tera-p90plus', 'shaken-massager', 'cc-drink', 'o-live'];
+  const stock = (f) => NOW.includes(f) ? '<em class="st now">现在有货</em>' : f === 'oly-watch' ? '' : '<em class="st soon">预计 2027 年上市</em>';
+  for (const t of document.querySelectorAll('.fgrid .tile')) t.querySelector('b').insertAdjacentHTML('afterend', stock(t.dataset.f));
+  for (const f of ['tera-p90', 'tera-p90plus']) document.querySelector('#d-' + f + ' h3').insertAdjacentHTML('afterend', stock(f));
   const box = document.getElementById('groups');
   const byF = {};
   groups.forEach(([g, , items]) => items.forEach(([f, name, d, price]) => { byF[f] = { g, name, d, price }; }));
@@ -431,7 +439,7 @@ footer{padding-bottom:90px}
       <div class="grid">${items.map(([f, name]) => `
         <button class="tile" type="button" data-f="${f}" id="${f}">
           <img src="${pic(f)}" alt="OLYLIFE ${name}" width="800" height="600" loading="lazy" decoding="async">
-          <b>${name}</b><span>点看内容和价钱</span>
+          <b>${name}</b>${stock(f)}<span>点看内容和价钱</span>
         </button>`).join('')}
       </div>
     </div>`).join('');
@@ -462,7 +470,7 @@ footer{padding-bottom:90px}
       <img src="${pic(f)}" alt="OLYLIFE ${p.name}" width="800" height="600" decoding="async">
       <div>
         <span class="tag">${p.g}</span>
-        <h3>${p.name}</h3>
+        <h3>${p.name}</h3>${stock(f)}
         <p class="small" style="margin-top:4px">${p.d}</p>
         ${p.price ? `<div class="price">${p.price.replace(' 美元', '<small style="margin-left:3px">美元</small>')}</div>` : '<div class="ask" style="font-weight:700;color:var(--acc)">价钱请 WhatsApp 询问</div>'}
       </div>
